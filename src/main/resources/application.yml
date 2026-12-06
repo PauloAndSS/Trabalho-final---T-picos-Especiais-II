@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: biblioteca-api
+
+biblioteca:
+  aluno:
+    prazo-dias: 7
+    limite-emprestimos: 3
+    multa-diaria: 1.00
+  professor:
+    prazo-dias: 14
+    limite-emprestimos: 5
+    multa-diaria: 0.50
