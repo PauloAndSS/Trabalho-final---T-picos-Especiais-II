@@ -5,6 +5,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record LeitorRequest(
@@ -20,6 +21,9 @@ public record LeitorRequest(
 
         @NotNull(message = "O tipo é obrigatório (ALUNO ou PROFESSOR)")
         TipoLeitor tipo,
+
+        @Pattern(regexp = "\\d{10,11}", message = "O telefone deve ter 10 ou 11 dígitos, com DDD")
+        String telefone,
 
         @NotNull(message = "O endereço é obrigatório")
         @Valid

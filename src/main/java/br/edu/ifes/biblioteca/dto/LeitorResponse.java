@@ -9,12 +9,13 @@ public record LeitorResponse(
         String nome,
         String email,
         TipoLeitor tipo,
+        String telefone,
         EnderecoDto endereco,
         LocalDateTime criadoEm
 ) {
 
     public static LeitorResponse de(Leitor leitor) {
         return new LeitorResponse(leitor.getId(), leitor.getNome(), leitor.getEmail(), leitor.getTipo(),
-                EnderecoDto.de(leitor.getEndereco()), leitor.getCriadoEm());
+                leitor.getTelefone(), EnderecoDto.de(leitor.getEndereco()), leitor.getCriadoEm());
     }
 }

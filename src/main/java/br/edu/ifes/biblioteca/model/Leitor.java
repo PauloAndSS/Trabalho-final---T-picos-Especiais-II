@@ -34,6 +34,9 @@ public class Leitor {
     @Column(nullable = false, length = 20)
     private TipoLeitor tipo;
 
+    @Column(length = 11)
+    private String telefone;
+
     @Embedded
     private Endereco endereco;
 

@@ -68,6 +68,7 @@ public class LeitorService {
         leitor.setNome(request.nome().trim());
         leitor.setEmail(request.email().trim().toLowerCase());
         leitor.setTipo(request.tipo());
+        leitor.setTelefone(request.telefone());
         leitor.setEndereco(request.endereco().paraEntidade());
     }
 
