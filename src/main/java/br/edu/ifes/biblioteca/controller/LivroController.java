@@ -2,11 +2,14 @@ package br.edu.ifes.biblioteca.controller;
 
 import br.edu.ifes.biblioteca.dto.LivroRequest;
 import br.edu.ifes.biblioteca.dto.LivroResponse;
+import br.edu.ifes.biblioteca.dto.LivroResumoResponse;
 import br.edu.ifes.biblioteca.service.LivroService;
 import jakarta.validation.Valid;
 import java.net.URI;
-import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,9 +38,12 @@ public class LivroController {
     }
 
     @GetMapping
-    public List<LivroResponse> listar(@RequestParam(required = false) String autor,
-                                      @RequestParam(required = false) Boolean disponivel) {
-        return livroService.listar(autor, disponivel);
+    public PagedModel<LivroResumoResponse> listar(@RequestParam(required = false) String titulo,
+                                                  @RequestParam(required = false) String autor,
+                                                  @RequestParam(required = false) Long categoriaId,
+                                                  @RequestParam(required = false) Boolean disponivel,
+                                                  @PageableDefault(size = 10, sort = "titulo") Pageable pageable) {
+        return new PagedModel<>(livroService.buscar(titulo, autor, categoriaId, disponivel, pageable));
     }
 
     @GetMapping("/{id}")
