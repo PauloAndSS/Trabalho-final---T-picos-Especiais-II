@@ -1,20 +1,12 @@
 package br.edu.ifes.biblioteca.repository;
 
 import br.edu.ifes.biblioteca.model.Leitor;
-import java.util.List;
-import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
-public interface LeitorRepository {
+public interface LeitorRepository extends JpaRepository<Leitor, Long>, JpaSpecificationExecutor<Leitor> {
 
-    List<Leitor> findAll();
+    boolean existsByEmailIgnoreCase(String email);
 
-    Optional<Leitor> findById(Long id);
-
-    Leitor save(Leitor leitor);
-
-    void deleteById(Long id);
-
-    boolean existsByEmail(String email);
-
-    boolean existsByEmailAndIdNot(String email, Long id);
+    boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);
 }

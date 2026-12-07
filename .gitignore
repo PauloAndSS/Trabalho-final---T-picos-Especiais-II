@@ -6,3 +6,6 @@ target/
 .classpath
 .settings/
 .DS_Store
+
+# Banco H2 gravado em arquivo (os dados iniciais vêm das migrations)
+data/

@@ -6,8 +6,10 @@ import br.edu.ifes.biblioteca.model.TipoLeitor;
 import br.edu.ifes.biblioteca.service.LeitorService;
 import jakarta.validation.Valid;
 import java.net.URI;
-import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,8 +38,10 @@ public class LeitorController {
     }
 
     @GetMapping
-    public List<LeitorResponse> listar(@RequestParam(required = false) TipoLeitor tipo) {
-        return leitorService.listar(tipo);
+    public PagedModel<LeitorResponse> listar(@RequestParam(required = false) String nome,
+                                             @RequestParam(required = false) TipoLeitor tipo,
+                                             @PageableDefault(size = 10, sort = "nome") Pageable pageable) {
+        return new PagedModel<>(leitorService.listar(nome, tipo, pageable));
     }
 
     @GetMapping("/{id}")

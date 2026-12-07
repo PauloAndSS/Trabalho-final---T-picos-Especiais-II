@@ -2,11 +2,15 @@ package br.edu.ifes.biblioteca.controller;
 
 import br.edu.ifes.biblioteca.dto.EmprestimoRequest;
 import br.edu.ifes.biblioteca.dto.EmprestimoResponse;
+import br.edu.ifes.biblioteca.model.StatusEmprestimo;
 import br.edu.ifes.biblioteca.service.EmprestimoService;
 import jakarta.validation.Valid;
 import java.net.URI;
-import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -33,14 +37,17 @@ public class EmprestimoController {
     }
 
     @GetMapping
-    public List<EmprestimoResponse> listar(@RequestParam(required = false) Long leitorId,
-                                           @RequestParam(required = false) Boolean ativos) {
-        return emprestimoService.listar(leitorId, ativos);
+    public PagedModel<EmprestimoResponse> listar(
+            @RequestParam(required = false) Long leitorId,
+            @RequestParam(required = false) StatusEmprestimo status,
+            @PageableDefault(size = 10, sort = "dataEmprestimo", direction = Sort.Direction.DESC) Pageable pageable) {
+        return new PagedModel<>(emprestimoService.listar(leitorId, status, pageable));
     }
 
     @GetMapping("/atrasados")
-    public List<EmprestimoResponse> listarAtrasados() {
-        return emprestimoService.listarAtrasados();
+    public PagedModel<EmprestimoResponse> listarAtrasados(
+            @PageableDefault(size = 10, sort = "dataPrevistaDevolucao") Pageable pageable) {
+        return new PagedModel<>(emprestimoService.listarAtrasados(pageable));
     }
 
     @GetMapping("/{id}")
